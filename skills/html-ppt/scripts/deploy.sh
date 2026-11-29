@@ -131,6 +131,11 @@ if [[ -f "$INPUT" && "$INPUT" == *.html ]]; then
     if [[ -d "$PARENT_DIR/assets" && ! -L "$PARENT_DIR/assets" ]]; then
         cp -RP "$PARENT_DIR/assets" "$DEPLOY_DIR/" 2>/dev/null || true
     fi
+    # never upload links that could point outside the deck
+    if [[ -n "$(find "$DEPLOY_DIR" -type l -print -quit)" ]]; then
+        warn "Removing symlinks from the upload copy (they could point outside the deck)."
+        find "$DEPLOY_DIR" -type l -delete
+    fi
 
     CLEANUP_TEMP=true
     info "Single HTML file detected — preparing for deployment..."
@@ -228,6 +233,7 @@ echo ""
 # Project name: the (sanitized) deck/folder name
 if [[ "$CLEANUP_TEMP" != "true" ]]; then
     DECK_NAME=$(sanitize_name "$(basename "$(resolve_path "$DEPLOY_DIR" || echo "$DEPLOY_DIR")")")
+    [[ -z "$DECK_NAME" ]] && DECK_NAME="slides"
 fi
 
 # ─── Confirmation (public deploy) ─────────────────────────
