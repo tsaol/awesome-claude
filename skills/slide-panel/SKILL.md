@@ -32,8 +32,6 @@ One panel = one idea, the way one good slide is. Reference: liucao.me/rsi/talk/#
   created date, owner name, today's date; saves the 160px avatar.
 - `shot.js` — `node shot.js <file-or-url> [outdir]`: desktop 1440 + phone 390 screenshots of
   the first `.sp`, fails on broken images, horizontal overflow or console errors.
-- Specs are trusted input: text fields are put into the HTML as they are (so you can use <b>, <br>); never render a
-  spec from someone you don't trust.
 - `example/` — two real specs (autoresearch, DGM). The images are not in this repo (third-party figures and an
   avatar): put your own files under `example/img/` with the names the specs use before you render them.
 
@@ -73,3 +71,6 @@ One panel = one idea, the way one good slide is. Reference: liucao.me/rsi/talk/#
 - Dark theme matches the liucao.me "control room" pages (amber accent #ffb020 on #111821);
   light theme uses #c45500 accent. Columns 1.15fr / 1fr, stack under 900px.
 - Text inside the spec may use `<b>`, `<mark>`, `<a>`; keep numbers exact and sourced.
+
+**Specs are trusted input.** All text fields except `link_text` go into the HTML as they are (so `<b>` and `<br>`
+work); never render a spec from someone you don't trust.
