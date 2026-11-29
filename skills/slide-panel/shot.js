@@ -5,6 +5,7 @@
 // Writes <outdir>/panel-desktop.png and panel-phone.png — open them and look before you ship.
 const path = require('path');
 const pw = require(process.env.PW || 'playwright');   // PW=/path/to/node_modules/playwright if it is not global
+if (!process.argv[2]) { console.error('usage: node shot.js <url-or-file> [outdir]'); process.exit(2); }
 (async () => {
   let u = process.argv[2]; const out = process.argv[3] || '.';
   if (!/^https?:|^file:/.test(u)) u = 'file://' + path.resolve(u);
@@ -27,4 +28,4 @@ const pw = require(process.env.PW || 'playwright');   // PW=/path/to/node_module
     await (await p.$('.sp')).screenshot({ path: path.join(out, `panel-${n}.png`) });
   }
   await b.close(); process.exit(bad ? 1 : 0);
-})();
+})().catch(e => { console.error(e.message || e); process.exit(1); });

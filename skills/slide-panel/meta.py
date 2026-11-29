@@ -9,7 +9,7 @@ owner name, and today's date (put the date in the panel's source line, star coun
 --avatar saves the owner's avatar (github.com/<owner>.png, 160px) to that path.
 No token needed (60 requests/hour unauthenticated). Uses only the standard library.
 """
-import datetime, json, sys, urllib.request
+import datetime, json, re, sys, urllib.request
 
 
 def get(url):
@@ -29,7 +29,8 @@ def short(n):
 def avatar(owner, path):
     req = urllib.request.Request(f'https://github.com/{owner}.png?size=160', headers={'User-Agent': 'slide-panel'})
     with urllib.request.urlopen(req, timeout=30) as r:
-        open(path, 'wb').write(r.read())
+        with open(path, 'wb') as f:
+            f.write(r.read())
     return path
 
 
@@ -37,7 +38,14 @@ if __name__ == '__main__':
     if len(sys.argv) < 3 or sys.argv[1] not in ('repo', 'user'):
         print(__doc__); sys.exit(1)
     kind, target = sys.argv[1], sys.argv[2]
-    av = sys.argv[sys.argv.index('--avatar') + 1] if '--avatar' in sys.argv else None
+    if not re.fullmatch(r'[\w.-]+(/[\w.-]+)?', target):
+        sys.exit(f'bad target {target!r}: use owner/repo or a user name')
+    av = None
+    if '--avatar' in sys.argv:
+        i = sys.argv.index('--avatar')
+        if i + 1 >= len(sys.argv):
+            sys.exit('--avatar needs a file path')
+        av = sys.argv[i + 1]
     out = {'checked': datetime.date.today().isoformat()}
     if kind == 'repo':
         d = get(f'https://api.github.com/repos/{target}')

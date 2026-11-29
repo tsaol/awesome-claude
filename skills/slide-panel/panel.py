@@ -97,7 +97,7 @@ def panel(spec):
         link = ''
         if w.get('link'):
             lt = w.get('link_text') or w['link'].split('://', 1)[-1]
-            link = f'<a href="{attr(w["link"])}">{lt}</a>'
+            link = f'<a href="{attr(w["link"])}">{html.escape(lt)}</a>'
         badge = f'<span class="sp-badge">{w["badge"]}</span>' if w.get('badge') else ''
         quote = f'<div class="sp-q">{w["quote"]}</div>' if w.get('quote') else ''
         head = f'<div class="sp-h">{ava}<div><div class="sp-n">{w.get("name", "")} {link} {badge}</div>{quote}</div></div>'
@@ -140,7 +140,10 @@ if __name__ == '__main__':
     a = ap.parse_args()
     if a.css:
         print(css(a.theme or 'dark')); sys.exit()
-    spec = json.load(open(a.spec))
+    if not a.spec:
+        ap.error('spec.json is required (or use --css)')
+    with open(a.spec, encoding='utf-8') as f:
+        spec = json.load(f)
     if a.theme:
         spec['theme'] = a.theme
     if a.embed:

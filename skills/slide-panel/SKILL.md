@@ -32,6 +32,8 @@ One panel = one idea, the way one good slide is. Reference: liucao.me/rsi/talk/#
   created date, owner name, today's date; saves the 160px avatar.
 - `shot.js` — `node shot.js <file-or-url> [outdir]`: desktop 1440 + phone 390 screenshots of
   the first `.sp`, fails on broken images, horizontal overflow or console errors.
+- Specs are trusted input: text fields are put into the HTML as they are (so you can use <b>, <br>); never render a
+  spec from someone you don't trust.
 - `example/` — two real specs (autoresearch, DGM). The images are not in this repo (third-party figures and an
   avatar): put your own files under `example/img/` with the names the specs use before you render them.
 
