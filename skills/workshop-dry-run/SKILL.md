@@ -102,7 +102,7 @@ python3 $S/run_steps.py $W/out/plan.json --out $W/run --target local --home $W/h
 - `--target ssm:<id> --region <r>` runs each block through `aws ssm send-command` as
   `sudo -u ec2-user -H bash -lc` (not `sudo -i`, which expands `$VARS` too early). cwd and exported variables are
   saved on the instance after each block, so `cd` and `source .venv/bin/activate` carry over. (The ssm target
-  follows the pattern of `rsi-workshop/tools/stack-check.sh` but has not been run against a live instance yet.)
+  follows the usual SSM send-command pattern but has not been run against a live instance yet.)
 - `--optional`: `free` (default) runs the `:::expand` blocks that cost nothing; `all` also runs the paid ones.
 - A step whose text says "open a second shell" / "再开一个 shell" gets a fresh login shell (cwd and venv are reset),
   just like a participant's new Session Manager tab.

@@ -40,11 +40,11 @@ Map the slash-command flags straight onto these scripts. Use `--out` under `~/tm
 - `--source-en`: a file (for one input file) or a folder. A folder is matched by relative path, and `x.zh.md` ↔ `x.en.md`,
   `README_CN.md` needs the file given directly (`--source-en README.md`). Given the same folder as the input, workshop
   `index.zh.md` pages find their `index.en.md` twins. Folder input skips `*.en.*` files and files that are mostly English.
-- `--glossary`: Markdown table with a "Do not use / 禁用" column (like `~/code/rsi-workshop/docs/zh-glossary.md`), or
+- `--glossary`: Markdown table with a "Do not use / 禁用" column (for example a `docs/zh-glossary.md` in your repo), or
   lines `错误说法 => 推荐说法`. Rules flag banned terms; reviewers and the editor treat the glossary as top priority.
 - `--level`: `plain` (default: short, simple sentences for engineers, about B1 — never make text more 文雅),
   `technical` (precise docs), `formal` (reports, external documents). Also sets the long-sentence limit (70/90/110 字).
-- `--reviewers`: default `deepseek,qwen,opus`. Also known: `kimi`, `glm` (throttled on this account by a daily quota;
+- `--reviewers`: default `deepseek,qwen,opus`. Also known: `kimi`, `glm` (may be throttled by a daily quota;
   a failed reviewer is reported, the others still count). Any Bedrock model as `name=model-id`.
 - Other: `--space require|forbid|off` (中英文之间空格的约定, default require), `--max-chunk 6000`, `--budget 5`,
   `--rules-only`, `--region ap-northeast-1`.
