@@ -1,0 +1,34 @@
+{
+ "who": {
+  "name": "Andrej Karpathy",
+  "avatar": "img/karpathy.jpg",
+  "link": "https://github.com/karpathy/autoresearch",
+  "badge": "★ 100.3k stars",
+  "quote": "“an AI agent edits train.py, trains for 5 minutes, keeps what lowers val_bpb — forever”"
+ },
+ "left": {
+  "img": "img/autoresearch-loop.png",
+  "alt": "autoresearch 的循环:想法 → 改 train.py → git commit → 训 5 分钟 → 评估 val_bpb → 变低就 KEEP,否则 DISCARD(git reset),永远循环"
+ },
+ "right": {
+  "img": "img/autoresearch-progress.png",
+  "alt": "autoresearch 进度图:83 个实验,保留 15 个改进,val_bpb 单调下降",
+  "caption": "83 个实验 · 保留 15 个改进 · val_bpb 单调下降",
+  "points": [
+   [
+    "循环即全部",
+    "想法 → 改 train.py → git commit → 训 5 分钟 → 看 val_bpb → KEEP / DISCARD(git reset)"
+   ],
+   [
+    "No human",
+    "约每小时 12 个实验 · 睡一觉约 100 个 · 从不停下来问人"
+   ],
+   [
+    "护栏即指标",
+    "val_bpb 固定 + 只许改一个文件,作弊不了"
+   ]
+  ]
+ },
+ "source": "图:左为循环示意(依据仓库说明整理),右为仓库自带的 progress.png。仓库 README 标注 MIT License;星标数为 2026-11-19 的数字。",
+ "title": "最小的进化循环:autoresearch"
+}
