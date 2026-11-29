@@ -1,0 +1,54 @@
+{
+ "who": {
+  "name": "Jenny Zhang、Shengran Hu、Cong Lu、Robert Lange、Jeff Clune",
+  "link": "https://github.com/jennyzzt/dgm",
+  "badge": "★ 2.5k stars",
+  "quote": "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents · <a href=\"https://arxiv.org/abs/2505.22954\">arXiv:2505.22954</a> · UBC / Sakana AI / Vector · 2025-05"
+ },
+ "left": {
+  "img": "img/dgm-loop.png",
+  "alt": "DGM 循环:从档案里选一个 coding agent 作亲本 → 让它读自己的代码并自我修改 → 在 benchmark 上评测 → 新 agent 加回档案",
+  "caption": "循环:从档案里选一个 agent → 读自己的代码、改自己 → 在 SWE-bench 上评测 → 新变体<b>放回</b>档案(不淘汰旧分支)",
+  "chips_title": "Gödel Machine 谱系(2025-05 → 2026-08)",
+  "chips": [
+   [
+    "DGM",
+    "自改写 + 档案"
+   ],
+   [
+    "HGM",
+    "按全体后代的表现选亲本"
+   ],
+   [
+    "Mendel-GM",
+    "跨谱系杂交"
+   ],
+   [
+    "SGM / Red Queen",
+    "统计门控 · 评估器共进化"
+   ]
+  ],
+  "chips_note": "<b>HGM 的跨模型迁移</b>:用 GPT-5-mini 优化出的 agent,换 GPT-5 执行即达到人类水平。"
+ },
+ "right": {
+  "img": "img/dgm-ablation.png",
+  "alt": "DGM 消融:完整 DGM 在 SWE-bench 上从 0.20 升到 0.50;去掉开放式探索停在 0.23,去掉自改写停在 0.39",
+  "caption": "红色虚线 = 开源手工做的最好水平",
+  "points": [
+   [
+    "SWE-bench",
+    "20.0% → 50.0%:约 80 轮自改写后,逼近开源手工 SOTA(虚线)"
+   ],
+   [
+    "两条消融都塌",
+    "去掉自改写(self-improve)或去掉开放式探索(open-ended),曲线立即停在平台上"
+   ],
+   [
+    "档案是关键设计",
+    "保留「当下较差」的分支 —— 它们是后来居上的踏脚石"
+   ]
+  ]
+ },
+ "source": "图:DGM 论文 Figure 1 与消融图(Zhang et al., arXiv:2505.22954,CC BY 4.0)。仓库 Apache-2.0;星标数为 2026-11-19 的数字。",
+ "title": "达尔文哥德尔机(DGM)"
+}
