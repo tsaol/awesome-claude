@@ -13,7 +13,7 @@ MODELS = {
     "deepseek": ("deepseek.v3.2", 0.62, 1.85),
     "qwen": ("qwen.qwen3-235b-a22b-2507-v1:0", 0.22, 0.88),
     "opus": ("jp.anthropic.claude-opus-5-5", 4.00, 20.00),
-    # Throttled on this account (daily quota) - not in the default list, but usable by name:
+    # May be throttled by a daily quota - not in the default list, but usable by name:
     "kimi": ("moonshotai.kimi-k2.5", 0.60, 2.50),
     "glm": ("zai.glm-5", 0.60, 2.20),
 }
@@ -92,8 +92,8 @@ def converse(model_id, prompt, region=DEFAULT_REGION, max_tokens=8000, attempts=
             err = f"{type(e).__name__}: {e}"[:300]
             if _QUOTA.search(err) and attempt >= 1:
                 break  # daily quota: waiting minutes will not help
-            if not _RETRY.search(err) and "ValidationException" in err:
-                break
+            if not _RETRY.search(err) and re.search(r"ValidationException|AccessDenied|ResourceNotFound|UnrecognizedClient", err):
+                break  # will not succeed on retry (bad input, no access, model not enabled)
             time.sleep(min(90, 4 * 2 ** attempt) * (0.7 + 0.6 * random.random()))
     return None, usage_total, err
 
