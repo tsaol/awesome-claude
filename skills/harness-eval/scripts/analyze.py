@@ -12,7 +12,7 @@ trial value = 1/0 from verdict, or `score` when present; task value = mean over 
 95% CI = task bootstrap; pairwise = paired bootstrap of per-task difference + sign-flip permutation test
 (exact when <= 16 non-zero differences, else Monte Carlo with the +1 correction).
 Per-trial means (cost, time, tokens) are over trials, not tasks."""
-import argparse, collections, itertools, json, os, random, statistics as st
+import argparse, collections, itertools, json, os, random, statistics as st, sys
 
 ap = argparse.ArgumentParser()
 ap.add_argument('ledger'); ap.add_argument('outdir')
@@ -21,10 +21,12 @@ ap.add_argument('--price', default=None); ap.add_argument('--model', default=Non
 ap.add_argument('--seed', type=int, default=0); ap.add_argument('--boot', type=int, default=10000)
 A = ap.parse_args()
 H = A.harness.split(',')
+if A.price and len(A.price.split(',')) != 4: ap.error('--price needs 4 numbers: in,out,cw,cr')
 P = dict(zip(('in', 'out', 'cw', 'cr'), map(float, A.price.split(',')))) if A.price else None
 with open(A.ledger, encoding='utf-8') as f: rows = [json.loads(l) for l in f if l.strip()]
-off_model = [r for r in rows if A.model and r.get('served_model') and r['served_model'] != A.model]
-rows = [r for r in rows if r not in off_model]
+is_off = lambda r: bool(A.model and r.get('served_model') and r['served_model'] != A.model)
+off_model = [r for r in rows if is_off(r)]
+rows = [r for r in rows if not is_off(r)]
 rng = random.Random(A.seed)
 
 
@@ -33,15 +35,24 @@ def val(r):
     return 1.0 if r.get('verdict') == 'pass' else 0.0
 
 
+FINAL = ('completed', 'ceiling', 'agent_error')
+
+
 def graded(r):
-    return r.get('outcome') != 'infra' and (r.get('score') is not None or r.get('verdict') in ('pass', 'fail'))
+    # every finished non-infra trial is graded; one with no verdict/score (e.g. agent_error, ceiling) counts as 0 (val)
+    return r.get('outcome') in FINAL
+
+
+no_start = sum(1 for r in rows if graded(r) and not r.get('started'))
+not_final = sum(1 for r in rows if r.get('outcome') not in FINAL + ('infra',))
+if not_final: print(f'warning: {not_final} rows have no final outcome (running, missing or unknown) and are not scored', file=sys.stderr)
 
 
 def price(r): return sum((r.get('tok_' + k) or 0) * P[k] for k in P) / 1e6 if P else None
 
 
 by = collections.defaultdict(lambda: collections.defaultdict(list))
-for r in sorted((r for r in rows if graded(r) and r.get('harness') in H), key=lambda r: r.get('started') or ''):
+for r in sorted((r for r in rows if graded(r) and r.get('harness') in H), key=lambda r: (r.get('started') or '', int(r.get('repeat') or 0))):
     by[r['task']][r['harness']].append(r)
 k_of = {t: min(len(by[t][h]) for h in H) for t in by}
 used = {t: {h: by[t][h][:k] for h in H} for t, k in k_of.items() if k > 0}
@@ -88,7 +99,7 @@ def block(T, zero=()):
 
 M = block(main)
 S = block(sorted(main + refusal), zero=set(refusal))
-summary = {'tasks': len(main), 'off_model_rows_dropped': len(off_model), 'refusal_tasks': refusal, 'price_per_M': P, 'harness': {}, 'pairwise': {}}
+summary = {'tasks': len(main), 'off_model_rows_dropped': len(off_model), 'graded_rows_without_started': no_start, 'rows_without_final_outcome': not_final, 'refusal_tasks': refusal, 'price_per_M': P, 'harness': {}, 'pairwise': {}}
 for h in H:
     hr = [r for t in main for r in used[t][h]]
     allh = [r for r in rows if r.get('harness') == h]

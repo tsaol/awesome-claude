@@ -72,7 +72,7 @@ Method from arXiv 2609.11987 (native vs neutral harness, same model) and arXiv 2
 ## Ledger (one JSON object per trial, `templates/ledger.schema.md`)
 
 `task, harness, repeat, started, outcome, verdict (pass|fail|score), score, served_model, tok_in, tok_out, tok_cw,
-tok_cr, model_calls, tool_calls, agent_wall_s, refused, job`
+tok_cr, model_calls, tool_calls, agent_wall_s, refused, job` (+ optional `setup_version`)
 
 ## Safety
 

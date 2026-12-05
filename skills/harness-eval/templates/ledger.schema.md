@@ -13,5 +13,6 @@
 | tok_in, tok_out, tok_cw, tok_cr | int | input (cache-exclusive), output, cache write, cache read |
 | model_calls, tool_calls | int | counts |
 | agent_wall_s | float | agent wall time |
-| refused | bool | provider safety stop (content filtered, 0 tokens, no tool calls) |
+| refused | bool | provider safety stop (content filtered) anywhere in the trial; keep outcome/verdict as they are (usually agent_error + fail) and report refused counts per arm |
+| setup_version | str | optional: version/hash of the task environment setup, when a task's setup was patched during the run |
 | job | str | job / pass name |
