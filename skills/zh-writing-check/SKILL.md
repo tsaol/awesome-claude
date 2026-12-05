@@ -17,7 +17,7 @@ Pipeline: `rules.py` (offline, $0) → `check.py` (3 reviewers per chunk, in par
 
 ```bash
 S=~/.claude/skills/zh-writing-check/scripts
-PY=~/.local/share/claude-skills-venv/bin/python   # any python with boto3; rules.py needs no packages
+PY=python3   # check.py and decide.py need boto3; rules.py needs no packages
 OUT=~/tmp/zh-writing-check/<short-name>
 
 # 0. free first pass (always do this; often enough for format problems)
